@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+</head>
+
+<body style="margin:0; font-family:Arial; background:black; color:#b74b4b;">
+
+<header style="background:#333; padding:15px;">
+    <a href="Main.html" style="color:white; text-decoration:none; font-size:18px;">
+    </a>
+</header>
+
+<div style="text-align:center; margin-top:80px;">
+
+    <div style="
+        background:black;
+        width:320px;
+        margin:auto;
+        padding:20px;
+        border:1px solid #b74b4b;
+        border-radius:8px;
+        color:#b74b4b;
+    ">
+
+        <h2>Simple Calculator</h2>
+
+        <!-- STATUS OPERATION -->
+        <div id="operationStatus" style="
+            margin:10px 0;
+            font-weight:bold;
+            color:white;
+            background:#b74b4b;
+            padding:6px;
+            border-radius:5px;
+        ">
+            Current Operation: None
+        </div>
+
+        First Number:<br>
+        <input type="number" id="num1" placeholder="Enter First Number"
+            style="width:90%; padding:8px; margin:8px 0;">
+
+        <br><br>
+
+        Second Number:<br>
+        <input type="number" id="num2" placeholder="Enter Second Number"
+            style="width:90%; padding:8px; margin:8px 0;">
+
+        <br><br>
+
+        <button onclick="addNumber()"
+            style="padding:8px 12px; margin:5px; cursor:pointer; background:#b74b4b; color:white; border:none; border-radius:5px;">
+            Add
+        </button>
+
+        <button onclick="subtractNumber()"
+            style="padding:8px 12px; margin:5px; cursor:pointer; background:#b74b4b; color:white; border:none; border-radius:5px;">
+            Subtract
+        </button>
+
+        <br><br>
+
+        <button onclick="multiplyNumber()"
+            style="padding:8px 12px; margin:5px; cursor:pointer; background:#b74b4b; color:white; border:none; border-radius:5px;">
+            Multiply
+        </button>
+
+        <button onclick="divideNumber()"
+            style="padding:8px 12px; margin:5px; cursor:pointer; background:#b74b4b; color:white; border:none; border-radius:5px;">
+            Divide
+        </button>
+
+        <button onclick="clearAll()"
+            style="padding:8px 12px; margin:5px; cursor:pointer; background:#b74b4b; color:white; border:none; border-radius:5px;">
+            Clear
+        </button>
+
+        <br><br>
+
+        Result:<br>
+        <input type="number" id="result"
+            style="width:90%; padding:8px; margin-top:8px;">
+
+        <br><br>
+
+        <a href="tools.html" style="
+            display:inline-block;
+            padding:10px 15px;
+            margin:5px;
+            border:1px solid #b74b4b;
+            border-radius:5px;
+            color:#b74b4b;
+            text-decoration:none;">
+            Back to Tools
+        </a>
+
+        <a href="main.html" style="
+            display:inline-block;
+            padding:10px 15px;
+            margin:5px;
+            border:1px solid #b74b4b;
+            border-radius:5px;
+            color:#b74b4b;
+            text-decoration:none;">
+            Back to Home
+        </a>
+
+    </div>
+</div>
+
+<script>
+function addNumber() {
+    let num1 = parseFloat(document.getElementById("num1").value);
+    let num2 = parseFloat(document.getElementById("num2").value);
+
+    document.getElementById("result").value = num1 + num2;
+    document.getElementById("operationStatus").innerText = "Current Operation: Addition (+)";
+}
+
+function subtractNumber() {
+    let num1 = parseFloat(document.getElementById("num1").value);
+    let num2 = parseFloat(document.getElementById("num2").value);
+
+    document.getElementById("result").value = num1 - num2;
+    document.getElementById("operationStatus").innerText = "Current Operation: Subtraction (-)";
+}
+
+function multiplyNumber() {
+    let num1 = parseFloat(document.getElementById("num1").value);
+    let num2 = parseFloat(document.getElementById("num2").value);
+
+    document.getElementById("result").value = num1 * num2;
+    document.getElementById("operationStatus").innerText = "Current Operation: Multiplication (×)";
+}
+
+function divideNumber() {
+    let num1 = parseFloat(document.getElementById("num1").value);
+    let num2 = parseFloat(document.getElementById("num2").value);
+
+    document.getElementById("result").value = num1 / num2;
+    document.getElementById("operationStatus").innerText = "Current Operation: Division (÷)";
+}
+
+function clearAll() {
+    document.getElementById("num1").value = "";
+    document.getElementById("num2").value = "";
+    document.getElementById("result").value = "";
+    document.getElementById("operationStatus").innerText = "Current Operation: None";
+}
+</script>
+
+</body>
+</html>

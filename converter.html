@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Unit Converter</title>
+</head>
+
+<body style="margin:0; font-family:Arial; background:black;">
+
+<header style="background:#333; padding:15px;">
+    <a href="Main.html" style="color:white; text-decoration:none; font-size:18px;">
+    </a>
+</header>
+
+<div style="text-align:center; margin-top:70px;">
+
+    <div style="
+        background:#111;
+        width:320px;
+        margin:auto;
+        padding:25px;
+        border:1px solid #b74b4b;
+        border-radius:10px;
+        color:#b74b4b;
+    ">
+
+        <h2 style="margin-bottom:20px;">Unit Converter</h2>
+
+        <input type="number" id="unitInput"
+            placeholder="Enter value"
+            style="
+                width:90%;
+                padding:10px;
+                margin:10px 0;
+                border:1px solid #b74b4b;
+                border-radius:5px;
+            ">
+
+        <br><br>
+
+        <button onclick="cmToM()"
+            style="padding:8px 12px; margin:5px; cursor:pointer; background:#b74b4b; color:white; border:none; border-radius:5px;">
+            cm to m
+        </button>
+
+        <button onclick="mToCm()"
+            style="padding:8px 12px; margin:5px; cursor:pointer; background:#b74b4b; color:white; border:none; border-radius:5px;">
+            m to cm
+        </button>
+
+        <button onclick="mToKm()"
+            style="padding:8px 12px; margin:5px; cursor:pointer; background:#b74b4b; color:white; border:none; border-radius:5px;">
+            m to km
+        </button>
+
+        <button onclick="kmToM()"
+            style="padding:8px 12px; margin:5px; cursor:pointer; background:#b74b4b; color:white; border:none; border-radius:5px;">
+            km to m
+        </button>
+
+        <p id="unitResult" style="margin-top:20px; font-size:18px;"></p>
+
+        <br>
+
+        <a href="Tools.html" style="
+            display:inline-block;
+            padding:10px 15px;
+            margin:5px;
+            border:1px solid #b74b4b;
+            border-radius:5px;
+            color:#b74b4b;
+            text-decoration:none;
+        ">
+            Back to Tools
+        </a>
+
+        <a href="Main.html" style="
+            display:inline-block;
+            padding:10px 15px;
+            margin:5px;
+            border:1px solid #b74b4b;
+            border-radius:5px;
+            color:#b74b4b;
+            text-decoration:none;
+        ">
+            Back to Home
+        </a>
+
+    </div>
+</div>
+
+<script>
+function cmToM() {
+    let value = parseFloat(document.getElementById("unitInput").value);
+
+    if (isNaN(value)) {
+        document.getElementById("unitResult").innerHTML = "Please enter a value";
+        return;
+    }
+
+    document.getElementById("unitResult").innerHTML =
+        value + " cm = " + (value / 100) + " m";
+}
+
+function mToCm() {
+    let value = parseFloat(document.getElementById("unitInput").value);
+
+    if (isNaN(value)) {
+        document.getElementById("unitResult").innerHTML = "Please enter a value";
+        return;
+    }
+
+    document.getElementById("unitResult").innerHTML =
+        value + " m = " + (value * 100) + " cm";
+}
+
+function mToKm() {
+    let value = parseFloat(document.getElementById("unitInput").value);
+
+    if (isNaN(value)) {
+        document.getElementById("unitResult").innerHTML = "Please enter a value";
+        return;
+    }
+
+    document.getElementById("unitResult").innerHTML =
+        value + " m = " + (value / 1000) + " km";
+}
+
+function kmToM() {
+    let value = parseFloat(document.getElementById("unitInput").value);
+
+    if (isNaN(value)) {
+        document.getElementById("unitResult").innerHTML = "Please enter a value";
+        return;
+    }
+
+    document.getElementById("unitResult").innerHTML =
+        value + " km = " + (value * 1000) + " m";
+}
+</script>
+
+</body>
+</html>
